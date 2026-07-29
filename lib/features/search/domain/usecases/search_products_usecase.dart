@@ -1,3 +1,4 @@
+import '../../../../core/database/database.dart';
 import '../../../home/domain/entities/product.dart';
 import '../repository/search_repository.dart';
 
@@ -7,7 +8,7 @@ class SearchProductsUseCase {
 
   SearchProductsUseCase(this.repository);
 
-  Future<List<Product>> call(String query) {
-    return repository.searchProducts(query);
-  }
+  // Future<List<Product>> call(String query) {
+  //   return repository.searchProducts(query);
+  // }
 }

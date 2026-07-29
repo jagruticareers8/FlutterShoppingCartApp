@@ -1,7 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/database/database.dart';
 import '../../domain/entities/product.dart';
+
 
 class ProductCard extends StatelessWidget {
 

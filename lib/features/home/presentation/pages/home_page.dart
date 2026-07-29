@@ -59,7 +59,7 @@ class HomePage extends StatelessWidget {
             if (state is HomeError) {
 
               return AppErrorWidget(
-                message: state.message,
+                message: state.failure.message,
               );
 
             }

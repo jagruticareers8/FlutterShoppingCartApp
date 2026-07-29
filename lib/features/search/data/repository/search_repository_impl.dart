@@ -1,6 +1,7 @@
-import '../../../home/domain/entities/product.dart';
-import '../../../home/data/mapper/product_mapper.dart';
 
+
+import '../../../../core/database/database.dart';
+import '../../../home/domain/entities/product.dart';
 import '../../domain/repository/search_repository.dart';
 import '../datasource/search_remote_data_source.dart';
 
@@ -11,16 +12,17 @@ class SearchRepositoryImpl
 
   SearchRepositoryImpl(this.remoteDataSource);
 
-  @override
-  Future<List<Product>> searchProducts(
-      String query,
-      ) async {
-
-    final response =
-    await remoteDataSource.searchProducts(query);
-
-    return response.products.toEntityList();
-
-  }
+  // @override
+  // Future<List<Product>> searchProducts(
+  //     String query,
+  //     ) async {
+  //
+  //   final response =
+  //   await remoteDataSource.searchProducts(query);
+  //   return response.products.map((e) => e.toEntity()).toList();
+  //
+  //   // return response.products.toEntityList();
+  //
+  // }
 
 }

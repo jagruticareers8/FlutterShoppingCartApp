@@ -1,25 +1,29 @@
 abstract class Failure {
-
   final String message;
 
   const Failure(this.message);
-
 }
 
 class ServerFailure extends Failure {
-
-  const ServerFailure(super.message);
-
+  const ServerFailure([
+    super.message = "Server Error",
+  ]);
 }
 
 class CacheFailure extends Failure {
-
-  const CacheFailure(super.message);
-
+  const CacheFailure([
+    super.message = "Cache Error",
+  ]);
 }
 
 class NetworkFailure extends Failure {
+  const NetworkFailure([
+    super.message = "No Internet Connection",
+  ]);
+}
 
-  const NetworkFailure(super.message);
-
+class UnknownFailure extends Failure {
+  const UnknownFailure([
+    super.message = "Something went wrong",
+  ]);
 }
