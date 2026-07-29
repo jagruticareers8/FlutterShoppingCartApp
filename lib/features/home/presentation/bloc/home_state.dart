@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 
+import '../../../../core/error/failures.dart';
 import '../../domain/entities/product.dart';
+
 
 abstract class HomeState extends Equatable {
   const HomeState();
@@ -26,11 +28,8 @@ class HomeLoaded extends HomeState {
 
 class HomeError extends HomeState {
 
-  final String message;
+  final Failure failure;
 
-  const HomeError(this.message);
-
-  @override
-  List<Object?> get props => [message];
+  const HomeError(this.failure);
 
 }

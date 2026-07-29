@@ -1,9 +1,15 @@
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
+import '../core/database/database.dart';
+import '../core/database/database_service.dart';
 import '../core/network/dio_client.dart';
+import '../core/network/network_info.dart';
 import '../features/home/data/datasource/home_remote_data_source.dart';
 import '../features/home/data/datasource/home_remote_data_source_impl.dart';
+import '../features/home/data/local/product_local_data_source.dart';
+import '../features/home/data/local/product_local_data_source_impl.dart';
 import '../features/home/data/repository/home_repository_impl.dart';
 import '../features/home/domain/repository/home_repository.dart';
 import '../features/home/domain/usecases/get_products_usecase.dart';
@@ -30,6 +36,27 @@ Future<void> configureDependencies() async {
         () => DioClient.dio,
   );
 
+  // Database
+  getIt.registerLazySingleton<AppDatabase>(
+        () => AppDatabase(),
+  );
+
+  getIt.registerLazySingleton(
+        () => Connectivity(),
+  );
+
+  getIt.registerLazySingleton<NetworkInfo>(
+        () => NetworkInfoImpl(
+      getIt<Connectivity>(),
+    ),
+  );
+// Local Data Source
+  getIt.registerLazySingleton<ProductLocalDataSource>(
+        () => ProductLocalDataSourceImpl(
+      database: getIt<AppDatabase>(),
+    ),
+  );
+
   ///Home Remote Data Source
   getIt.registerLazySingleton<HomeRemoteDataSource>(
         () => HomeRemoteDataSourceImpl(
@@ -37,10 +64,12 @@ Future<void> configureDependencies() async {
     ),
   );
 
-  /// HomeRepository
+
   getIt.registerLazySingleton<HomeRepository>(
         () => HomeRepositoryImpl(
-      getIt<HomeRemoteDataSource>(),
+          remoteDataSource: getIt<HomeRemoteDataSource>(),
+          localDataSource: getIt<ProductLocalDataSource>(),
+          networkInfo: getIt<NetworkInfo>(),
     ),
   );
 

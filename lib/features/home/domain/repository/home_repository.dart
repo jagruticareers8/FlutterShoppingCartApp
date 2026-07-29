@@ -1,5 +1,7 @@
 
-import '../../domain/entities/product.dart';
+
+import '../../../../core/database/database.dart';
+import '../entities/product.dart';
 
 abstract class HomeRepository {
 

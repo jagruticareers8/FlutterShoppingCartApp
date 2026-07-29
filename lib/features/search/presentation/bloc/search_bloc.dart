@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:stream_transform/stream_transform.dart';
 
 import '../../domain/usecases/search_products_usecase.dart';
 import 'search_event.dart';
@@ -11,14 +10,8 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
 
   SearchBloc(this.useCase) : super(SearchInitial()) {
 
-    on<SearchProductsEvent>(
-      _searchProducts,
-      transformer: (events, mapper) {
-        return events
-            .debounce(const Duration(milliseconds: 500))
-            .switchMap(mapper);
-      },
-    );
+    on<SearchProductsEvent>(_searchProducts);
+
   }
 
   Future<void> _searchProducts(
@@ -26,30 +19,17 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
       Emitter<SearchState> emit,
       ) async {
 
-    if (event.query.trim().isEmpty) {
-
-      emit(SearchInitial());
-
-      return;
-
-    }
-
     emit(SearchLoading());
 
     try {
 
-      final products =
-      await useCase(event.query);
+      // final products = await useCase(event.query);
 
-      emit(SearchLoaded(products));
+      // emit(SearchLoaded(products));
 
     } catch (e) {
 
-      emit(
-        SearchError(
-          e.toString(),
-        ),
-      );
+      emit(SearchError(e.toString()));
 
     }
 

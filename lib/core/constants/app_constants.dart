@@ -10,4 +10,9 @@ class AppConstants {
 
   static const Duration apiTimeout = Duration(seconds: 30);
 
+  static const homeProducts = "HOME_PRODUCTS";
+
+  static const cacheDuration =
+  Duration(minutes: 30);
+
 }
